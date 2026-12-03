@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voxel-eqs-reference"
+version = "0.1.0"
+description = "Reference implementation of a voxel electro-quasi-static solver with sub-voxel face conductances and aggregation multigrid (K-cycle) preconditioned CG, with closed-form sphere tests"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Reza Gholami" }, { name = "Nastaran Hendijani" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: BSD License",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+[project.optional-dependencies]
+pyamg = ["pyamg>=5.0"]
+plot = ["matplotlib>=3.5"]
+test = ["pytest>=7"]
+
+[project.urls]
+Repository = "https://github.com/corefieldbiophysics/voxel-eqs-reference"
+
+[tool.setuptools]
+packages = ["voxel_eqs_ref"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
